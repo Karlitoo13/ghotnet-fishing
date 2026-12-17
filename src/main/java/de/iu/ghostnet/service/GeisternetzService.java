@@ -23,6 +23,9 @@ public class GeisternetzService {
 
    //Sucht eine Person oder legt sie neu an
    public Person personErmitteln(String name, String email, String telefonnummer){
+    if (email == null || email.isBlank()){
+        email = null; // leere Email wird als null gespeichert
+    } else { email = email.trim(); }
     Person vorhanden = personDAO.suchen(name, email, telefonnummer);
     if (vorhanden != null){
         return vorhanden;
