@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:h="jakarta.faces.html"
+xmlns:ui="jakarta.faces.facelets"> 
+
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Ghost Net Fishing - <ui:insert name="title" >Start</ui:insert></title>
+</h:head>
+
+<h:body>
+    <header>
+        <div class="logo">Ghost Net Fishing</div>
+    <nav>
+        <h:link outcome="index" value="Start" />
+        <h:link outcome="melden" value="Netz melden" />
+        <h:link outcome="netze" value="Offene Netze" />
+        <h:link outcome="anmelden" value="Anmelden" rendered="#{not anmeldungBean.angemeldet}" /> 
+    </nav>
+    <h:form styleClass="user" rendered="#{anmeldungBean.angemeldet}">
+        Angemeldet: <strong>#{anmeldungBean.person.name}</strong>
+        <h:commandLink value="Abmelden" action="#{anmeldungBean.abmelden}" />
+    </h:form>
+    </header>
+    <main>
+        <h1><ui:insert name="title"/></h1>
+        <h:messages styleClass="messages" infoClass="info" warnClass="warn" errorClass="error" globalOnly="true" />
+        <ui:insert name="inhalt" />
+    </main>
+    <footer>Prototyp - Shea Sepherd</footer>
+</h:body>
+</html  >
