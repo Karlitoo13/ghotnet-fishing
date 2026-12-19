@@ -59,7 +59,7 @@ private int version;
 public Geisternetz() {
 } 
 //Hilfsmethode für Oberfläche: wurde anonym gemeldet?
-public boolean istAnonymGemeldet() {
+public boolean isAnonymGemeldet() {
     return meldendePerson == null;
 }
 public Long getId() {
