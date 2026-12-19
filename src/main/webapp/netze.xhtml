@@ -1,0 +1,69 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/template.xhtml">
+    <ui:define name="titel">Noch zu bergende Geisternetze</ui:define>
+    <ui:define name="inhalt">
+        <h:panelGroup rendered="#{not anmeldungBean.angemeldet}" styleClass="hinweis" layout="block">
+            Um Bergungen zu übernehmen oder Netze als verschollen zu melden,
+            <h:link outcome="anmelden" value="melde dich bitte an"/>.
+        </h:panelGroup>
+
+        <h:outputText value="Zurzeit sind keine offenen Geisternetze gemeldet."
+                      rendered="#{empty netzListeBean.netze}"/>
+
+        <h:form id="netzForm" rendered="#{not empty netzListeBean.netze}">
+            <h:dataTable value="#{netzListeBean.netze}" var="netz" styleClass="tabelle">
+                <h:column>
+                    <f:facet name="header">Nr.</f:facet>
+                    #{netz.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Standort (Breite / Länge)</f:facet>
+                    <h:outputLink value="https://www.openstreetmap.org/" target="_blank">
+                        <f:param name="mlat" value="#{netz.breitengrad}"/>
+                        <f:param name="mlon" value="#{netz.laengengrad}"/>
+                        #{netz.breitengrad} / #{netz.laengengrad}
+                    </h:outputLink>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Größe (m²)</f:facet>
+                    <h:outputText value="#{netz.geschaetzteGroesse}">
+                        <f:convertNumber maxFractionDigits="1"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Status</f:facet>
+                    <span class="status #{netz.status}">#{netz.status.bezeichnung}</span>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Gemeldet am</f:facet>
+                    <h:outputText value="#{netz.gemeldetAm}">
+                        <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Gemeldet von</f:facet>
+                    #{netz.anonymGemeldet ? 'anonym' : netz.meldendePerson.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Bergende Person</f:facet>
+                    #{netz.bergendePerson.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Aktionen</f:facet>
+                    <h:commandButton value="Bergung übernehmen" styleClass="button klein"
+                                     action="#{netzListeBean.bergungUebernehmen(netz)}"
+                                     rendered="#{netz.status == 'GEMELDET'}"/>
+                    <h:commandButton value="Als geborgen melden" styleClass="button klein gruen"
+                                     action="#{netzListeBean.alsGeborgenMelden(netz)}"
+                                     rendered="#{netzListeBean.istMeinNetz(netz)}"/>
+                    <h:commandButton value="Verschollen" styleClass="button klein grau"
+                                     action="#{netzListeBean.alsVerschollenMelden(netz)}"
+                                     onclick="return confirm('Netz wirklich als verschollen melden?');"/>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

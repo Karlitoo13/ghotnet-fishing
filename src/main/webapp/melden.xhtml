@@ -1,0 +1,70 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/template.xhtml">
+
+ <ui:define name="titel">Geisternetz melden</ui:define>
+    <ui:define name="inhalt">
+        <h:form id="meldeForm">
+            <h:panelGrid columns="3" styleClass="formular">
+                <h:outputLabel for="lat" value="Breitengrad (GPS) *"/>
+                <h:inputText id="lat" value="#{meldungBean.breitengrad}" required="true"
+                             requiredMessage="Bitte den Breitengrad angeben."
+                             converterMessage="Bitte eine Zahl eingeben, z. B. 54.3233."
+                             validatorMessage="Der Breitengrad muss zwischen -90 und 90 liegen.">
+                    <f:validateDoubleRange minimum="-90" maximum="90"/>
+                </h:inputText>
+                <h:message for="lat" styleClass="fehler"/>
+
+                <h:outputLabel for="lon" value="Längengrad (GPS) *"/>
+                <h:inputText id="lon" value="#{meldungBean.laengengrad}" required="true"
+                             requiredMessage="Bitte den Längengrad angeben."
+                             converterMessage="Bitte eine Zahl eingeben, z. B. 10.1228."
+                             validatorMessage="Der Längengrad muss zwischen -180 und 180 liegen.">
+                    <f:validateDoubleRange minimum="-180" maximum="180"/>
+                </h:inputText>
+                <h:message for="lon" styleClass="fehler"/>
+
+                <h:outputLabel for="groesse" value="Geschätzte Größe (m²) *"/>
+                <h:inputText id="groesse" value="#{meldungBean.geschaetzteGroesse}" required="true"
+                             requiredMessage="Bitte die geschätzte Größe angeben."
+                             converterMessage="Bitte eine Zahl eingeben."
+                             validatorMessage="Die Größe muss größer als 0 sein.">
+                    <f:validateDoubleRange minimum="0.1"/>
+                </h:inputText>
+                <h:message for="groesse" styleClass="fehler"/>
+
+                <h:outputLabel for="anonym" value="Anonym melden"/>
+                <h:selectBooleanCheckbox id="anonym" value="#{meldungBean.anonym}">
+                    <f:ajax render="personPanel"/>
+                </h:selectBooleanCheckbox>
+                <h:outputText value=""/>
+            </h:panelGrid>
+
+            <h:panelGroup id="personPanel" layout="block">
+                <h:panelGrid columns="3" styleClass="formular" rendered="#{not meldungBean.anonym}">
+                    <h:outputLabel for="name" value="Dein Name *"/>
+                    <h:inputText id="name" value="#{meldungBean.name}"/>
+                    <h:message for="name" styleClass="fehler"/>
+
+                    <h:outputLabel for="tel" value="Telefon für Rückfragen *"/>
+                    <h:inputText id="tel" value="#{meldungBean.telefonnummer}"
+                                 validatorMessage="Bitte eine gültige Telefonnummer eingeben.">
+                        <f:validateRegex pattern="^$|^[+0-9 /()-]{5,30}$"/>
+                    </h:inputText>
+                    <h:message for="tel" styleClass="fehler"/>
+
+                    <h:outputLabel for="email" value="E-Mail (optional)"/>
+                    <h:inputText id="email" value="#{meldungBean.email}"
+                                 validatorMessage="Bitte eine gültige E-Mail-Adresse eingeben.">
+                        <f:validateRegex pattern="^$|^[^@\s]+@[^@\s]+\.[^@\s]+$"/>
+                    </h:inputText>
+                    <h:message for="email" styleClass="fehler"/>
+                </h:panelGrid>
+            </h:panelGroup>
+
+            <h:commandButton value="Netz melden" action="#{meldungBean.melden}" styleClass="button"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

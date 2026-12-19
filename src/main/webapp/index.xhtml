@@ -1,0 +1,22 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/template.xhtml">
+    <ui:define name="titel">Willkommen</ui:define>
+    <ui:define name="inhalt">
+        <p>Geisternetze sind herrenlose Fischernetze, die im Meer treiben.
+           Mit dieser App kannst du sie melden und ihre Bergung organisieren.</p>
+        <div class="kacheln">
+            <div class="kachel">
+                <h2>Ich habe ein Netz gesehen</h2>
+                <p>Erfasse Standort und Größe – auf Wunsch auch anonym.</p>
+                <h:link outcome="melden" value="Geisternetz melden" styleClass="button"/>
+            </div>
+            <div class="kachel">
+                <h2>Ich möchte Netze bergen</h2>
+                <p>Sieh dir an, welche Netze noch geborgen werden müssen.</p>
+                <h:link outcome="netze" value="Offene Netze anzeigen" styleClass="button"/>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>
