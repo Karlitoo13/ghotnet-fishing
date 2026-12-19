@@ -1,17 +1,17 @@
-body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1d2a35; background: #f4f7f9; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1d2a35; background: #d4dce0; }
 header { display: flex; align-items: center; gap: 2rem; background: #0b4f6c; color: #fff; padding: 0.8rem 2rem; }
 header .logo { font-weight: bold; font-size: 1.3rem; }
 header nav a { color: #fff; margin-right: 1.2rem; text-decoration: none; }
 header nav a:hover { text-decoration: underline; }
 header .user { margin-left: auto; }
-header .user a { color: #f4fc58; margin-left: 0.6rem; }
-main { max-width: 1100px; margin: 1.5rem auto; background: #fff; padding: 1.5rem 2rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+header .user a { color: #e6fc58; margin-left: 0.6rem; }
+main { max-width: 1100px; margin: 1.5rem auto; background: #ffffff; padding: 1.5rem 2rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
 h1 { margin-top: 0; color: #0b4f6c; }
 footer { text-align: center; color: #6b7b88; font-size: 0.8rem; padding-bottom: 1rem; }
 .button { display: inline-block; background: #0b4f6c; color: #fff; border: none; padding: 0.55rem 1rem; border-radius: 4px; text-decoration: none; cursor: pointer; font-size: 0.95rem; }
 .button:hover { background: #126e96; }
 .button.klein { padding: 0.3rem 0.6rem; font-size: 0.8rem; margin: 2px; }
-.button.gruen { background: #3bc266; }
+.button.gruen { background: #2ada62; }
 .button.grau { background: #15456d; }
 .kacheln { display: flex; gap: 1.5rem; }
 .kachel { flex: 1; border: 1px solid #d5dee5; border-radius: 6px; padding: 1rem 1.2rem; }
