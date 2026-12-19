@@ -35,7 +35,7 @@ public class PersonDAO {
             List<Person> treffer = em.createQuery("SELECT p FROM Person p WHERE p.name = :name AND p.email = :email AND p.telefonnummer = :telefonnummer", Person.class)
                     .setParameter("name", name)
                     .setParameter("email", email)
-                    .setParameter("tel", telefonnummer)
+                    .setParameter("telefonnummer", telefonnummer)
                     .getResultList();
                     return treffer.isEmpty() ? null : treffer.get(0);
         } finally {
