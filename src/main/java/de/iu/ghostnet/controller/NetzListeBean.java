@@ -32,7 +32,7 @@ public class NetzListeBean implements Serializable {
     }
     //Darf die angemleldete Person das Netz als geborgen melden) 
     public boolean istMeinNetz(Geisternetz netz){
-        return anmeldung.istAngemeldet() && netz.getBergendePerson() != null && netz.getBergendePerson().getId().equals(anmeldung.getPerson().getId());
+        return anmeldung.isAngemeldet() && netz.getBergendePerson() != null && netz.getBergendePerson().getId().equals(anmeldung.getPerson().getId());
     }
     public String bergungUebernehmen(Geisternetz netz){
         return ausfuehren(() -> 
@@ -52,7 +52,7 @@ public class NetzListeBean implements Serializable {
         //Gemeinsamer Ablauf aller Aktionen: Anmeldung prüfen, Aktion ausführen, Erfolg oder Fehler als Message in der Seite anzeigen ud Liste neu laden.
         private String ausfuehren(Runnable aktion, String erfolgsText){
             FacesContext ctx = FacesContext.getCurrentInstance();
-            if (!anmeldung.istAngemeldet()){
+            if (!anmeldung.isAngemeldet()){
                 ctx.getExternalContext().getFlash().setKeepMessages(true);
                 ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "Bitte melde dich zuerst nit Name und Telefonnummer an.", null));
                 return "index?faces-redirect=true"; // Weiterleitung auf index.xhtml
