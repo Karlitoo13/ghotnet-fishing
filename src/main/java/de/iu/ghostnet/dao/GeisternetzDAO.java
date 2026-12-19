@@ -58,7 +58,7 @@ public class GeisternetzDAO {
     public List<Geisternetz> findeNochZuBergende(){
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return em.createQuery("Select g from Geisternetz g" + "LEFT JOIN FETCH g.meldendePerson LEFT JOIN FETCH g.bergendePerson"
+            return em.createQuery("Select g from Geisternetz g " + "LEFT JOIN FETCH g.meldendePerson LEFT JOIN FETCH g.bergendePerson "
                   + "WHERE g.status IN : offen ORDER BY g.gemeldetAm DESC", Geisternetz.class)
                     .setParameter("offen", List.of(NetzStatus.GEMELDET, NetzStatus.BERGUNG_BEVORSTEHEND))
                     .getResultList();
