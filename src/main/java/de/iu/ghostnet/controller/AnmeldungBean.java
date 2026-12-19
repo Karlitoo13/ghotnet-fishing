@@ -32,7 +32,7 @@ public class AnmeldungBean implements Serializable {
         email = null;
         return "index?faces-redirect=true"; // Weiterleitung auf index.xhtml
     }
-    public boolean istAngemeldet(){
+    public boolean isAngemeldet(){
         return person != null;
     }
     public Person getPerson() {
