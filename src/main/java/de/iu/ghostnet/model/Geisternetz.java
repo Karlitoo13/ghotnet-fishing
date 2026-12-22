@@ -16,46 +16,31 @@ import java.time.LocalDateTime;
 //Ein Netz was im Meeresgebiet gefunden wurde. Es kann gemeldet, geborgen oder verschollen sein.
 @Entity
 public class Geisternetz implements Serializable {
-
 @Id
  @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-//GPS-Koordinate: Breitengrad (-90 bis 90).
     @Column(nullable = false)
-private double breitengrad;
-// GPS-Koordinate: Längengrad (-180 bis 180).
+private double breitengrad; //GPS-Koordinate: Breitengrad (-90 bis 90).
 @Column(nullable = false)
-private double laengengrad;
-
-// Geschätzte Grösse in Quadratmetern.
+private double laengengrad; // GPS-Koordinate: Längengrad (-180 bis 180).
 @Column(nullable = false)
-private double geschaetzteGroesse;
-
+private double geschaetzteGroesse; // Geschätzte Grösse in Quadratmetern.
 @Enumerated(EnumType.STRING)
 @Column(nullable = false, length = 30)
 private NetzStatus status = NetzStatus.GEMELDET;
 @Column(nullable = false)
 private LocalDateTime gemeldetAm;
-
-// Meldende Person – bleibt leer (null), wenn anonym gemeldet wurde.
 @ManyToOne
 @JoinColumn(name = "meldende_person_id")
 private Person meldendePerson;
-
-// Höchstens EINE bergende Person pro Netz (ManyToOne).
 @ManyToOne
 @JoinColumn(name = "bergende_person_id")
-private Person bergendePerson;
-
-// Person, die das Netz als verschollen gemeldet hat (nie anonym).
+private Person bergendePerson;// Höchstens EINE bergende Person pro Netz (ManyToOne).
 @ManyToOne
-@JoinColumn(name = "verschollen_gemeldet_von_id")
+@JoinColumn(name = "verschollen_gemeldet_von_id") // Person, die das Netz als verschollen gemeldet hat (nie anonym).
 private Person verschollenGemeldetVon;
-
-// Versionsnummer fuer optimistisches Sperren (verhindert Doppel-Zuordnung).
-@Version
-private int version;
+@Version 
+private int version; // Versionsnummer für optimistisches Sperren (verhindert Doppel-Zuordnung).
 public Geisternetz() {
 } 
 //Hilfsmethode für Oberfläche: wurde anonym gemeldet?
