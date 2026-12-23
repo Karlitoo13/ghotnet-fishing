@@ -21,7 +21,7 @@ public class AnmeldungBean implements Serializable {
 
     //Action-Methode des Formulars auf anmelden.xhtml 
     public String anmelden(){
-        person = service.personErmitteln(name.trim(), telefonnummer.trim(), email);
+        person = service.personErmitteln(name.trim(),email, telefonnummer.trim());
         return "netze?faces-redirect=true"; // Weiterleitung auf netze.xhtml
     }
 

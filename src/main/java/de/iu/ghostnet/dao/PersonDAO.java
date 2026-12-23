@@ -29,19 +29,24 @@ public class PersonDAO {
         }
     //Sucht eine Person über Name, Email und Telefonnummer. Gibt null zurück, wenn keine Person gefunden wurde.
     }
-    public Person suchen(String name, String email, String telefonnummer) {
+        public Person suchen(String name, String email, String telefonnummer) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            List<Person> treffer = em.createQuery("SELECT p FROM Person p WHERE p.name = :name AND p.email = :email AND p.telefonnummer = :telefonnummer", Person.class)
+            String jpql = "SELECT p FROM Person p WHERE p.name = :name "
+                    + "AND p.telefonnummer = :telefonnummer AND "
+                    + (email == null ? "p.email IS NULL" : "p.email = :email");
+            var abfrage = em.createQuery(jpql, Person.class)
                     .setParameter("name", name)
-                    .setParameter("email", email)
-                    .setParameter("telefonnummer", telefonnummer)
-                    .getResultList();
-                    return treffer.isEmpty() ? null : treffer.get(0);
+                    .setParameter("telefonnummer", telefonnummer);
+            if (email != null) {
+                abfrage.setParameter("email", email);
+            }
+            List<Person> treffer = abfrage.getResultList();
+            return treffer.isEmpty() ? null : treffer.get(0);
         } finally {
-            em.close();   
+            em.close();
         }
-    }      
-}
+    }
+    }
     
 
